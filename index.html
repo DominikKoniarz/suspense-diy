@@ -1,0 +1,119 @@
+<html>
+    <head>
+        <title>Suspense DIY</title>
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html,
+            body {
+                height: 100%;
+            }
+            body {
+                font-family: Arial, sans-serif;
+                display: flex;
+                flex-direction: column;
+            }
+            header {
+                background-color: #333;
+                color: #fff;
+            }
+            main {
+                padding: 20px;
+                height: 100%;
+            }
+            footer {
+                background-color: #333;
+                color: #fff;
+                padding: 20px;
+                text-align: center;
+            }
+            .skeleton {
+                width: 100%;
+                height: 100px;
+                background-color: #ddd;
+                animation: pulse 1.5s infinite;
+            }
+            @keyframes pulse {
+                0% {
+                    opacity: 0.5;
+                }
+                50% {
+                    opacity: 1;
+                }
+                100% {
+                    opacity: 0.5;
+                }
+            }
+        </style>
+        <script>
+            function $RC(a, b) {
+                a = document.getElementById(a);
+                b = document.getElementById(b);
+                if (!a || !b) return;
+
+                var slot = document.querySelector(
+                    '[data-boundary="' + a.id + '"]'
+                );
+                var insertBefore = slot || a.nextSibling;
+                var parent = insertBefore && insertBefore.parentNode;
+                if (!parent) return;
+
+                b.hidden = false;
+                while (b.firstChild) {
+                    parent.insertBefore(b.firstChild, insertBefore);
+                }
+
+                if (slot) slot.remove();
+                a.remove();
+                b.remove();
+            }
+
+            function showFallbacks() {
+                for (const template of document.querySelectorAll(
+                    'template[id^="B:"]'
+                )) {
+                    const slot = document.createElement("div");
+                    slot.dataset.boundary = template.id; // e.g. "B:0"
+                    slot.appendChild(
+                        document.importNode(template.content, true)
+                    );
+                    template.insertAdjacentElement("afterend", slot);
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <header>
+            <h1>Suspense DIY</h1>
+        </header>
+        <main style="display: flex; flex-direction: column; gap: 20px">
+            <!--$?-->
+            <template id="B:0">
+                <div class="skeleton"></div>
+            </template>
+            <!--/$?-->
+
+            <!--$?-->
+            <template id="B:1">
+                <div class="skeleton"></div>
+            </template>
+            <!--/$?-->
+
+            <!--$?-->
+            <template id="B:2">
+                <div class="skeleton" style="height: 200px"></div>
+            </template>
+            <!--/$?-->
+        </main>
+        <footer>
+            <p>Copyright 2026</p>
+        </footer>
+        <!-- Make fallbacks visible -->
+        <script>
+            showFallbacks();
+        </script>
+    </body>
+</html>
