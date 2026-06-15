@@ -21,14 +21,30 @@ const secondSuspendedContent = `
 const thirdSuspendedContent = `
     <div hidden id="S:2">
         <div style="height: 200px; background-color: #ff000030; padding: 8px;">
-            <span>Third Suspended Content</span>
-            <div id="test">1</div>
+            <span>Third Suspended Content with a JS script</span>
+            <div id="counter">1</div>
             <script>
-                const test = document.getElementById("test");
+                const counter = document.getElementById("counter");
 
-                setInterval(() => {
-                    test.textContent = (parseInt(test.textContent) + 1).toString();
-                }, 1000);
+                let count = 1;
+
+                counter.textContent = count.toString();
+
+                const incrementButton = document.createElement("button");
+                incrementButton.textContent = "Increment";
+                incrementButton.addEventListener("click", () => {
+                    count++;
+                    counter.textContent = count.toString();
+                });
+                counter.insertAdjacentElement("afterend", incrementButton);
+
+                const decrementButton = document.createElement("button");
+                decrementButton.textContent = "Decrement";
+                decrementButton.addEventListener("click", () => {
+                    count--;
+                    counter.textContent = count.toString();
+                });
+                counter.insertAdjacentElement("afterend", decrementButton);
             </script>
         </div>
     </div>
